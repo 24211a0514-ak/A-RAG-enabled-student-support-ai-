@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-RAG Student Support AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-brand">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>CampusAI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" onclick="switchView('home-view')" class="active">Home</a>
+            <button onclick="switchView('login-view')" class="btn-primary">Login</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div id="app-container">
+
+        <!-- View: Home -->
+        <main id="home-view" class="view active-view fade-in">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="badge">Next-Gen Educational Support</div>
+                    <h1>Personalized Student Support <br> Powered by <span class="text-gradient">A-RAG</span></h1>
+                    <p>Instant, accurate, and context-aware answers to all your institutional queries. Navigate campus
+                        life seamlessly with our intelligent AI Assistant.</p>
+                    <div class="hero-actions">
+                        <button onclick="switchView('login-view')" class="btn-primary btn-large">Get Started <i
+                                class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="glass-card hero-card">
+                        <div class="chat-mockup">
+                            <div class="chat-bubble student">When is the deadline for 6th-semester fee payment?</div>
+                            <div class="chat-bubble ai">According to the latest circular (Ref: 2024/Fee/12), the
+                                deadline is March 25th, 2024. Late fees will apply after this date. <br><small><i
+                                        class="fa-solid fa-file-pdf"></i> Source: Fee_Circular_2024.pdf</small></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- View: Login -->
+        <main id="login-view" class="view fade-in">
+            <div class="login-container">
+                <div class="glass-card login-card">
+                    <h2>Welcome Back</h2>
+                    <p>Select your role to continue</p>
+
+                    <div class="role-selector">
+                        <button class="role-btn active" onclick="selectRole('student')" id="btn-role-student">
+                            <i class="fa-solid fa-user-graduate"></i> Student
+                        </button>
+                        <button class="role-btn" onclick="selectRole('admin')" id="btn-role-admin">
+                            <i class="fa-solid fa-user-tie"></i> Admin
+                        </button>
+                    </div>
+
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div id="auth-inputs" style="display: none;">
+                            <div class="input-group">
+                                <label for="userId">ID Number</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-id-card"></i>
+                                    <input type="text" id="userId" placeholder="Enter your ID">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="password">Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input type="password" id="password" placeholder="Enter your password">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full">Sign In</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- View: Student Dashboard -->
+        <main id="student-dashboard" class="view fade-in dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar glass-card">
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-info">
+                        <h3>Alex Carter</h3>
+                        <p>3rd Year, CS</p>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="active" onclick="switchDashboardTab('ai-hub', this)"><i
+                            class="fa-solid fa-sparkles"></i> AI Support Hub</a>
+                    <a href="#" onclick="switchDashboardTab('announcements', this)"><i class="fa-solid fa-bullhorn"></i>
+                        Announcements</a>
+                    <a href="#" onclick="switchDashboardTab('documents', this)"><i class="fa-solid fa-file-pdf"></i>
+                        Documents</a>
+                    <a href="#" onclick="switchDashboardTab('reminders', this)"><i class="fa-solid fa-bell"></i>
+                        Reminders</a>
+                    <a href="#" onclick="switchDashboardTab('hackathons', this)"><i class="fa-solid fa-code"></i>
+                        Hackathons</a>
+                    <a href="#" onclick="switchDashboardTab('events', this)"><i class="fa-solid fa-calendar-star"></i>
+                        Events</a>
+                    <a href="#" onclick="switchDashboardTab('clubs', this)"><i class="fa-solid fa-users"></i> Clubs</a>
+                </nav>
+                <div class="logout-container">
+                    <button class="btn-secondary" onclick="switchView('home-view')"><i
+                            class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </aside>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                    <!-- AI Support Hub Tab -->
+                
+                
+                    <div id="tab-ai-hub" class="tab-content active-tab">
+
+                    <div class="chat-container glass-card">
+
+                    <div class="chat-header">
+                    <i class="fa-solid fa-robot"></i> CampusAI Assistant
+                    <span class="status-indicator"></span>
+                    </div>
+
+                        <!-- 🟢 NEW: Department & Year Selection -->
+                        <div style="padding: 10px;">
+                            <label>Department:</label>
+                            <select id="department">
+                                <option value="CSE">CSE</option>
+                                <option value="ECE">ECE</option>
+                                <option value="Mechanical">Mechanical</option>
+                            </select>
+
+                            <label style="margin-left:10px;">Year:</label>
+                            <select id="year">
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                            </select>
+                        </div>
+
+                        <div class="chat-history" id="chat-history">
+                            <div class="chat-message ai-message">
+                                <div class="message-content">
+                                    Hello! I'm your RAG-enabled campus assistant. Please select your department and year, then ask your query.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <form id="chat-form" onsubmit="handleChatSubmit(event)">
+                                <input type="text" id="chat-input"
+                                    placeholder="Ask a question about the university..." required autocomplete="off">
+                                <button type="submit" class="btn-primary icon-btn">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                    <!-- Announcements Tab -->
+                    <div id="tab-announcements" class="tab-content">
+                        <h2 class="section-title">Latest Announcements</h2>
+                        <div class="cards-grid" id="announcements-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Documents Tab -->
+                    <div id="tab-documents" class="tab-content">
+                        <h2 class="section-title">Institutional Documents</h2>
+                        <div class="cards-grid" id="documents-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Reminders Tab -->
+                    <div id="tab-reminders" class="tab-content">
+                        <h2 class="section-title">Important Reminders</h2>
+                        <div class="cards-grid" id="reminders-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Hackathons Tab -->
+                    <div id="tab-hackathons" class="tab-content" style="overflow-y:auto; max-height:100%;">
+                        <h2 class="section-title">Upcoming Hackathons</h2>
+                        <div class="cards-grid" id="hackathons-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Events Tab -->
+                    <div id="tab-events" class="tab-content" style="overflow-y:auto; max-height:100%;">
+                        <h2 class="section-title">Campus Events</h2>
+                        <div class="cards-grid" id="events-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Clubs Tab -->
+                    <div id="tab-clubs" class="tab-content" style="overflow-y:auto; max-height:100%;">
+                        <h2 class="section-title">University Clubs</h2>
+                        <div class="cards-grid" id="clubs-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+            </section>
+        </main>
+
+        <!-- View: Admin Dashboard -->
+        <main id="admin-dashboard" class="view fade-in dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar glass-card">
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="user-info">
+                        <h3>System Admin</h3>
+                        <p>IT Department</p>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="active" onclick="switchAdminTab('overview', this)"><i class="fa-solid fa-chart-pie"></i> Overview</a>
+                    <a href="#" onclick="switchAdminTab('knowledge-base', this)"><i class="fa-solid fa-database"></i> Knowledge Base</a>
+                    <a href="#" onclick="switchAdminTab('manage-events', this)"><i class="fa-solid fa-calendar-plus"></i> Manage Events</a>
+                    <a href="#" onclick="switchAdminTab('manage-clubs', this)"><i class="fa-solid fa-users-gear"></i> Manage Clubs</a>
+                </nav>
+                <div class="logout-container">
+                    <button class="btn-secondary" onclick="switchView('home-view')"><i
+                            class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </aside>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                <!-- Overview Tab -->
+                <div id="admin-tab-overview" class="tab-content active-tab">
+                    <h2 class="section-title">System Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card glass-card">
+                            <i class="fa-solid fa-users stat-icon text-primary"></i>
+                            <div class="stat-info">
+                                <h3>Total Users</h3>
+                                <p class="stat-number">2,451</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <i class="fa-solid fa-message stat-icon text-secondary"></i>
+                            <div class="stat-info">
+                                <h3>Queries Today</h3>
+                                <p class="stat-number">842</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <i class="fa-solid fa-file-pdf stat-icon text-accent"></i>
+                            <div class="stat-info">
+                                <h3>Documents</h3>
+                                <p class="stat-number">156</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <i class="fa-solid fa-server stat-icon" style="color: #22c55e;"></i>
+                            <div class="stat-info">
+                                <h3>System Status</h3>
+                                <p class="stat-number" style="font-size: 1.5rem; color: #22c55e;">Online</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Knowledge Base Tab -->
+                <div id="admin-tab-knowledge-base" class="tab-content">
+                    <h2 class="section-title">Knowledge Base Management</h2>
+                    
+                    <div class="glass-card upload-section mb-4">
+                        <h2><i class="fa-solid fa-cloud-arrow-up"></i> Upload Institutional Documents</h2>
+                        <p>Upload syllabi, policy documents, and circulars to train the RAG model.</p>
+                        <div class="upload-area" onclick="document.getElementById('document-upload').click()">
+                            <i class="fa-solid fa-file-arrow-up fa-3x"></i>
+                            <p>Drag & Drop PDF/Txt files here or click to browse</p>
+                            <button class="btn-secondary mt-3">Select Files</button>
+                            <input type="file" id="document-upload" style="display:none" multiple onchange="uploadDocuments(event)">
+                        </div>
+                    </div>
+
+                    <h3 class="subsection-title mt-4">Recently Uploaded Documents</h3>
+                    <div class="glass-card table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Document Name</th>
+                                    <th>Category</th>
+                                    <th>Upload Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-documents-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Manage Events Tab -->
+                <div id="admin-tab-manage-events" class="tab-content">
+                    <div class="flex-between">
+                        <h2 class="section-title">Manage Campus Data</h2>
+                        <button class="btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Add Data</button>
+                    </div>
+
+                    <div class="cards-grid mt-3" id="admin-data-container">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Manage Clubs Tab -->
+                <div id="admin-tab-manage-clubs" class="tab-content">
+                    <div class="flex-between">
+                        <h2 class="section-title">Manage University Clubs</h2>
+                        <button class="btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Add Club</button>
+                    </div>
+
+                    <div class="cards-grid mt-3" id="admin-clubs-container">
+                        <!-- Populated dynamically via Manage Data -->
+                        <p>Use the "Add Club" button to manage clubs and list them here.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+    </div>
+
+    <!-- Admin Add Data Modal -->
+    <div id="add-data-modal" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-plus-circle"></i> Add New Data</h2>
+                <button class="close-btn" onclick="closeAddModal()"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="add-data-form" onsubmit="submitAdminData(event)">
+                <div class="input-group">
+                    <label for="data-category">Category</label>
+                    <select id="data-category" class="form-select" required>
+                        <option value="announcements">Announcements</option>
+                        <option value="reminders">Reminders</option>
+                        <option value="events">Events</option>
+                        <option value="hackathons">Hackathons</option>
+                        <option value="clubs">Clubs</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="data-title">Title</label>
+                    <input type="text" id="data-title" class="form-input" placeholder="Enter title" required>
+                </div>
+                <div class="input-group">
+                    <label for="data-content">Content / Description</label>
+                    <textarea id="data-content" class="form-input" rows="4" placeholder="Enter content details here" required></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="data-deadline">Date</label>
+                    <input type="date" id="data-deadline" class="form-input">
+                </div>
+                <div class="input-group">
+                    <label for="data-time">Time</label>
+                    <input type="time" id="data-time" class="form-input">
+                </div>
+                <div class="input-group">
+                    <label for="data-urgency">Urgency / Priority</label>
+                    <select id="data-urgency" class="form-select">
+                        <option value="Normal">Normal</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High Urgency</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary btn-full mt-3">Submit Data</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js?v=4"></script>
+</body>
+
+</html>

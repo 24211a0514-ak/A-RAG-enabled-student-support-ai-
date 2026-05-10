@@ -1,0 +1,29 @@
+Q: When is the deadline for 6th-semester fee payment?
+A: According to the latest circular (Ref: 2024/Fee/12), the deadline is March 25th, 2024. Late fees will apply after this date. Source: Fee_Circular_2024.pdf
+
+Q: What are the dates for Winter CodeFest 2024?
+A: Winter CodeFest 2024 is scheduled from Dec 15 to Dec 17, 2024. It is a 48-hour continuous hackathon.
+
+Q: Tell me about the Robotics Club.
+A: The Robotics Club is a technical club where you can learn, build, and compete with autonomous robots. It currently has 120+ members and the President is Sarah Jenkins.
+
+Q: Where can I find the CS Syllabus?
+A: The CS Syllabus (CS_Syllabus_V3.pdf) is available in the academic repository. Core subjects include Data Structures, Algorithms, AI, and Web Development.
+
+Q: What is the timing for the AI InnovateThon?
+A: The AI InnovateThon is scheduled for Jan 10 - Jan 12, 2025. Timing is 9:00 AM - 9:00 PM (Daily).
+
+Q: When is the Cultural Fest Resonance?
+A: The Cultural Fest Resonance is on Nov 20, 2024, from 5:00 PM - 10:00 PM at the Main Auditorium.
+
+Q: Who is the president of the Photography Club?
+A: The president of the Photography Club is Mark O'Brien. The club has 85+ members and focuses on capturing campus moments and participating in workshops.
+
+Q: What are the library timings?
+A: The Central Library is open from 8:00 AM to 10:00 PM on weekdays, and 9:00 AM to 5:00 PM on weekends during the semester.
+
+Q: What is the attendance policy?
+A: Students must maintain a minimum of 75% attendance in all theory and practical classes to be eligible for end-semester examinations.
+
+Q: How can I request a transcript?
+A: Official transcripts can be requested via the student portal under the 'Academic Services' > 'Document Requests' section. Processing usually takes 3-5 working days.

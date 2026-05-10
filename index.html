@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusAI</title>
+    <!-- Use Google Fonts (Inter for modern look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Ionicons for modern icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+    <!-- HOME VIEW (Landing Page) -->
+    <section id="home-view" class="view active-view">
+        <div class="hero-container glass-panel">
+            <h1 class="hero-title">Campus<span class="highlight">AI</span></h1>
+            <p class="hero-subtitle">Personalized student support using AI</p>
+            <button id="get-started-btn" class="btn primary-btn">Get Started</button>
+        </div>
+        <!-- Background decorative elements for glassmorphism -->
+        <div class="bg-shape shape1"></div>
+        <div class="bg-shape shape2"></div>
+    </section>
+
+    <!-- LOGIN VIEW -->
+    <section id="login-view" class="view hidden-view">
+        <div class="login-container glass-panel">
+            <h2>Welcome Back</h2>
+            
+            <div class="role-toggle">
+                <button id="toggle-student" class="toggle-btn active-toggle">Student</button>
+                <button id="toggle-admin" class="toggle-btn">Admin</button>
+            </div>
+
+            <form id="login-form">
+                <div class="input-group hidden-element" id="username-group">
+                    <ion-icon name="person-outline"></ion-icon>
+                    <input type="text" id="username" placeholder="Student ID">
+                </div>
+                
+                <div class="input-group hidden-element" id="password-group">
+                    <ion-icon name="lock-closed-outline"></ion-icon>
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+
+                <div id="login-error" class="error-msg hidden-element">Invalid credentials</div>
+                
+                <button type="submit" class="btn primary-btn w-full">Login</button>
+            </form>
+            <button id="back-to-home" class="btn text-btn">Back to Home</button>
+        </div>
+        <div class="bg-shape shape3"></div>
+        <div class="bg-shape shape4"></div>
+    </section>
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="student-view" class="view hidden-view dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">CampusAI</div>
+            <ul class="nav-menu">
+                <li class="nav-item active-nav" data-target="support-hub"><ion-icon name="chatbubbles-outline"></ion-icon> AI Support Hub</li>
+                <li class="nav-item" data-target="documents"><ion-icon name="document-text-outline"></ion-icon> Documents</li>
+                <li class="nav-item" data-target="announcements"><ion-icon name="megaphone-outline"></ion-icon> Announcements</li>
+                <li class="nav-item" data-target="reminders"><ion-icon name="alarm-outline"></ion-icon> Reminders</li>
+                <li class="nav-item" data-target="hackathons"><ion-icon name="code-slash-outline"></ion-icon> Hackathons</li>
+                <li class="nav-item" data-target="events"><ion-icon name="calendar-outline"></ion-icon> Events</li>
+                <li class="nav-item" data-target="clubs"><ion-icon name="people-outline"></ion-icon> Clubs</li>
+            </ul>
+            <button id="student-logout" class="btn logout-btn"><ion-icon name="log-out-outline"></ion-icon> Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- AI Support Hub -->
+            <div id="support-hub" class="dashboard-section active-section">
+                <header class="section-header glass-panel">
+                    <h2>AI Support Hub</h2>
+                    <div class="filters">
+                        <select id="department-select" class="glass-select">
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="Mechanical">Mechanical</option>
+                        </select>
+                        <select id="year-select" class="glass-select">
+                            <option value="1st">1st Year</option>
+                            <option value="2nd">2nd Year</option>
+                            <option value="3rd">3rd Year</option>
+                            <option value="4th">4th Year</option>
+                        </select>
+                    </div>
+                </header>
+
+                <div class="chat-container glass-panel">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message bot-message">
+                            <div class="msg-bubble">Hello! I'm CampusAI. How can I assist you with your studies or department queries today?</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <form id="chat-form">
+                            <input type="text" id="chat-input" placeholder="Type your question here..." autocomplete="off" required>
+                            <button type="submit" class="btn icon-btn"><ion-icon name="send"></ion-icon></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents -->
+            <div id="documents" class="dashboard-section hidden-section glass-panel" style="overflow-y:auto;">
+                <header class="section-header">
+                    <h2>Available Documents</h2>
+                </header>
+                <div class="card-list" style="margin-top: 1rem;">
+                    <!-- Dynamically populated documents will appear here -->
+                </div>
+            </div>
+
+            <!-- Other Placeholder Sections -->
+            <div id="hackathons" class="dashboard-section hidden-section glass-panel" style="overflow-y:auto;">
+                <h2>Upcoming Hackathons</h2>
+                <p>No hackathons currently available.</p>
+            </div>
+            <div id="events" class="dashboard-section hidden-section glass-panel" style="overflow-y:auto;">
+                <h2>Campus Events</h2>
+                <p>No events registered for this month.</p>
+            </div>
+            <div id="clubs" class="dashboard-section hidden-section glass-panel" style="overflow-y:auto;">
+                <h2>Student Clubs</h2>
+                <p>Join a club to connect with peers!</p>
+            </div>
+
+            <!-- Announcements -->
+            <div id="announcements" class="dashboard-section hidden-section glass-panel" style="overflow-y:auto;">
+                <header class="section-header">
+                    <h2>Latest Announcements</h2>
+                </header>
+                <div class="card-list">
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h4>Mid Exams Schedule Released</h4>
+                            <span class="badge badge-exam">Exam</span>
+                        </div>
+                        <p>The schedule for the upcoming mid-semester examinations has been published on the portal.</p>
+                        <small class="card-date">March 20, 2026</small>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h4>Fee Deadline Extended</h4>
+                            <span class="badge badge-fee">Fee</span>
+                        </div>
+                        <p>The deadline for course fee payment has been extended by one week.</p>
+                        <small class="card-date">March 18, 2026</small>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h4>Hostel Maintenance</h4>
+                            <span class="badge badge-general">General</span>
+                        </div>
+                        <p>Water maintenance in A-block from 10 AM to 2 PM tomorrow.</p>
+                        <small class="card-date">March 15, 2026</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reminders -->
+            <div id="reminders" class="dashboard-section hidden-section glass-panel" style="overflow-y:auto;">
+                <header class="section-header">
+                    <h2>Your Reminders</h2>
+                </header>
+                <div class="card-list">
+                    <div class="info-card reminder-urgent">
+                        <div class="card-header">
+                            <h4>Fee Payment Deadline</h4>
+                            <span class="badge badge-upcoming">Upcoming</span>
+                        </div>
+                        <p>Deadline: March 25, 2026</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h4>Hackathon Registration</h4>
+                            <span class="badge badge-upcoming">Upcoming</span>
+                        </div>
+                        <p>Deadline: April 5, 2026</p>
+                    </div>
+                    <div class="info-card opacity-50">
+                        <div class="card-header">
+                            <h4>Project Proposal Submission</h4>
+                            <span class="badge badge-completed">Completed</span>
+                        </div>
+                        <p>Deadline: March 10, 2026</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin-view" class="view hidden-view dashboard-layout">
+         <!-- Sidebar -->
+         <aside class="sidebar glass-panel">
+            <div class="brand">CampusAI Admin</div>
+            <ul class="nav-menu">
+                <li class="nav-item admin-nav-item active-nav" data-target="admin-overview"><ion-icon name="grid-outline"></ion-icon> Overview</li>
+                <li class="nav-item admin-nav-item" data-target="admin-documents"><ion-icon name="document-text-outline"></ion-icon> Manage Documents</li>
+                <li class="nav-item admin-nav-item" data-target="admin-events"><ion-icon name="calendar-outline"></ion-icon> Manage Events</li>
+                <li class="nav-item admin-nav-item" data-target="admin-hackathons"><ion-icon name="code-slash-outline"></ion-icon> Manage Hackathons</li>
+                <li class="nav-item admin-nav-item" data-target="admin-clubs"><ion-icon name="people-outline"></ion-icon> Manage Clubs</li>
+                <li class="nav-item admin-nav-item" data-target="admin-announcements"><ion-icon name="megaphone-outline"></ion-icon> Manage Announcements</li>
+                <li class="nav-item admin-nav-item" data-target="admin-reminders"><ion-icon name="alarm-outline"></ion-icon> Manage Reminders</li>
+            </ul>
+            <button id="admin-logout" class="btn logout-btn"><ion-icon name="log-out-outline"></ion-icon> Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <!-- Admin Overview -->
+            <div id="admin-overview" class="admin-section active-section">
+                <header class="section-header glass-panel">
+                    <h2>Admin Overview</h2>
+                </header>
+                <div class="admin-grid">
+                    <div class="admin-card glass-panel" style="grid-column: span 2;">
+                        <h3><ion-icon name="stats-chart-outline"></ion-icon> System Status</h3>
+                        <p style="margin-bottom: 0.5rem; color: var(--text-muted);">All services are running smoothly.</p>
+                        <p style="font-weight: 600; font-size: 1.2rem;">Active Users: 1,245</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Documents -->
+            <div id="admin-documents" class="admin-section hidden-section" style="overflow-y:auto;">
+                <header class="section-header glass-panel">
+                    <h2>Manage Documents</h2>
+                </header>
+                <div class="admin-grid">
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3><ion-icon name="cloud-upload-outline"></ion-icon> Upload New Document</h3>
+                        <form id="form-manage-documents" onsubmit="event.preventDefault()">
+                            <div class="form-group mb-1 mt-1">
+                                <label>Category:</label>
+                                <select id="doc-category" class="glass-select w-full mt-05">
+                                    <option>Syllabus Related</option>
+                                    <option>Hackathons Related</option>
+                                    <option>Clubs Related</option>
+                                    <option>Events Related</option>
+                                    <option>General Activities</option>
+                                    <option>Announcements</option>
+                                    <option>Reminders</option>
+                                </select>
+                            </div>
+                            <div class="form-group mb-1 mt-1">
+                                <label>Document Name:</label>
+                                <input type="text" id="doc-name" class="glass-input w-full mt-05" placeholder="Enter file name to simulate upload..." required>
+                            </div>
+                            <div class="form-group mb-1 mt-1">
+                                <label>AI Summary / Description (Optional):</label>
+                                <textarea id="doc-desc" class="glass-input w-full mt-05" rows="2" placeholder="For timetables or images, describe the content here for the AI (e.g., 'Mon is CS...')"></textarea>
+                            </div>
+                            <div class="form-group mb-1 mt-1">
+                                <label>Upload File (PDF/TXT):</label>
+                                <input type="file" id="doc-file" class="glass-input w-full mt-05" accept=".pdf,.txt">
+                            </div>
+                            <button type="submit" class="btn primary-btn mt-1">Upload</button>
+                        </form>
+                    </div>
+                    
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3><ion-icon name="library-outline"></ion-icon> Uploaded Files</h3>
+                        <table class="doc-table mt-1">
+                            <thead>
+                                <tr>
+                                    <th>File Name</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-docs-tbody">
+                                <!-- Dynamic document rows will go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Events -->
+            <div id="admin-events" class="admin-section hidden-section" style="overflow-y:auto;">
+                <header class="section-header glass-panel">
+                    <h2>Manage Events</h2>
+                </header>
+                <div class="admin-grid">
+                    <!-- Events Management -->
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3><ion-icon name="calendar-outline"></ion-icon> Manage Events</h3>
+                        <form id="form-manage-events" onsubmit="event.preventDefault()">
+                            <div class="form-group mb-1 mt-1">
+                                <label>Title:</label>
+                                <input type="text" id="event-title" class="glass-input w-full mt-05" placeholder="Event title" required>
+                            </div>
+                            <div class="form-group mb-1 mt-1" style="display:flex; gap:1rem;">
+                                <div style="flex:1;">
+                                    <label>Date:</label>
+                                    <input type="date" id="event-date" class="glass-input w-full mt-05" required>
+                                </div>
+                                <div style="flex:1;">
+                                    <label>Time:</label>
+                                    <input type="time" id="event-time" class="glass-input w-full mt-05" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn secondary-btn mt-1 w-full">+ Add Event</button>
+                        </form>
+                    </div>
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3>Existing Events</h3>
+                        <table class="doc-table mt-1">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-events-tbody">
+                                <!-- Dynamic event rows will go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Hackathons -->
+            <div id="admin-hackathons" class="admin-section hidden-section" style="overflow-y:auto;">
+                <header class="section-header glass-panel">
+                    <h2>Manage Hackathons</h2>
+                </header>
+                <div class="admin-grid">
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3><ion-icon name="code-slash-outline"></ion-icon> Manage Hackathons</h3>
+                        <form id="form-manage-hackathons" onsubmit="event.preventDefault()">
+                            <div class="form-group mb-1 mt-1">
+                                <label>Hackathon Name:</label>
+                                <input type="text" id="hack-title" class="glass-input w-full mt-05" placeholder="Hackathon title" required>
+                            </div>
+                            <div class="form-group mb-1 mt-1" style="display:flex; gap:1rem;">
+                                <div style="flex:1;">
+                                    <label>Date:</label>
+                                    <input type="date" id="hack-date" class="glass-input w-full mt-05" required>
+                                </div>
+                                <div style="flex:1;">
+                                    <label>Conducted By (College Name):</label>
+                                    <input type="text" id="hack-college" class="glass-input w-full mt-05" placeholder="College Name" required>
+                                </div>
+                            </div>
+                            <div class="form-group mb-1 mt-1">
+                                <label>Department:</label>
+                                <input type="text" id="hack-dept" class="glass-input w-full mt-05" placeholder="Department" required>
+                            </div>
+                            <button type="submit" class="btn secondary-btn mt-1 w-full">+ Add Hackathon</button>
+                        </form>
+                    </div>
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3>Existing Hackathons</h3>
+                        <table class="doc-table mt-1">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>College</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-hackathons-tbody">
+                                <!-- Dynamic rows will go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Clubs -->
+            <div id="admin-clubs" class="admin-section hidden-section" style="overflow-y:auto;">
+                <header class="section-header glass-panel">
+                    <h2>Manage Clubs</h2>
+                </header>
+                <div class="admin-grid">
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3><ion-icon name="people-outline"></ion-icon> Manage Clubs</h3>
+                        <form id="form-manage-clubs" onsubmit="event.preventDefault()">
+                            <div class="form-group mb-1 mt-1">
+                                <label>Club Name:</label>
+                                <input type="text" id="club-title" class="glass-input w-full mt-05" placeholder="Club title" required>
+                            </div>
+                            <div class="form-group mb-1 mt-1">
+                                <label>Description/Details:</label>
+                                <textarea id="club-desc" class="glass-input w-full mt-05" rows="3" placeholder="Club description" required></textarea>
+                            </div>
+                            <div class="form-group mb-1 mt-1">
+                                <label>Coordinator Name:</label>
+                                <input type="text" id="club-coordinator" class="glass-input w-full mt-05" placeholder="Coordinator Name" required>
+                            </div>
+                            <div class="form-group mb-1 mt-1" style="display:flex; gap:1rem;">
+                                <div style="flex:1;">
+                                    <label>Department:</label>
+                                    <input type="text" id="club-dept" class="glass-input w-full mt-05" placeholder="Department" required>
+                                </div>
+                                <div style="flex:1;">
+                                    <label>Mobile No:</label>
+                                    <input type="text" id="club-mobile" class="glass-input w-full mt-05" placeholder="e.g. 9876543210" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn secondary-btn mt-1 w-full">+ Add Club</button>
+                        </form>
+                    </div>
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3>Existing Clubs</h3>
+                        <table class="doc-table mt-1">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Coordinator</th>
+                                    <th>Department</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-clubs-tbody">
+                                <!-- Dynamic rows will go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Announcements -->
+            <div id="admin-announcements" class="admin-section hidden-section" style="overflow-y:auto;">
+                <header class="section-header glass-panel">
+                    <h2>Manage Announcements</h2>
+                </header>
+                <div class="admin-grid" style="height: auto;">
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3><ion-icon name="megaphone-outline"></ion-icon> Add Announcement</h3>
+                        <form id="form-manage-announcements" class="admin-form mt-1" onsubmit="event.preventDefault()">
+                            <div class="form-group mb-1">
+                                <label>Title:</label>
+                                <input type="text" id="ann-title" class="glass-input w-full mt-05" placeholder="Announcement title" required>
+                            </div>
+                            <div class="form-group mb-1">
+                                <label>Description:</label>
+                                <textarea id="ann-desc" class="glass-input w-full mt-05" rows="3" placeholder="Description details..." required></textarea>
+                            </div>
+                            <div class="form-group mb-1" style="display:flex; gap:1rem;">
+                                <div style="flex:1;">
+                                    <label>Category:</label>
+                                    <select id="ann-cat" class="glass-select w-full mt-05">
+                                        <option value="General">General</option>
+                                        <option value="Exam">Exam</option>
+                                        <option value="Fee">Fee</option>
+                                    </select>
+                                </div>
+                                <div style="flex:1;">
+                                    <label>Date:</label>
+                                    <input type="date" id="ann-date" class="glass-input w-full mt-05" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn primary-btn mt-1 w-full">Add Announcement</button>
+                        </form>
+                    </div>
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3>Existing Announcements</h3>
+                        <table class="doc-table mt-1">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-anns-tbody">
+                                <!-- Dynamic announcement rows will go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Reminders -->
+            <div id="admin-reminders" class="admin-section hidden-section" style="overflow-y:auto;">
+                <header class="section-header glass-panel">
+                    <h2>Manage Reminders</h2>
+                </header>
+                <div class="admin-grid" style="height: auto;">
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3><ion-icon name="alarm-outline"></ion-icon> Add Reminder</h3>
+                        <form id="form-manage-reminders" class="admin-form mt-1" onsubmit="event.preventDefault()">
+                            <div class="form-group mb-1">
+                                <label>Task Name:</label>
+                                <input type="text" id="rem-task" class="glass-input w-full mt-05" placeholder="Ex: Fee Payment" required>
+                            </div>
+                            <div class="form-group mb-1" style="display:flex; gap:1rem;">
+                                <div style="flex:1;">
+                                    <label>Deadline:</label>
+                                    <input type="date" id="rem-date" class="glass-input w-full mt-05" required>
+                                </div>
+                                <div style="flex:1;">
+                                    <label>Status:</label>
+                                    <select id="rem-status" class="glass-select w-full mt-05">
+                                        <option>Upcoming</option>
+                                        <option>Urgent</option>
+                                        <option>Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn primary-btn mt-1 w-full">Add Reminder</button>
+                        </form>
+                    </div>
+                    <div class="admin-card glass-panel col-span-2">
+                        <h3>Existing Reminders</h3>
+                        <table class="doc-table mt-1">
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Deadline</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-rems-tbody">
+                                <!-- Dynamic reminder rows will go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- JavaScript logic -->
+    <script src="script.js?v=5"></script>
+</body>
+</html>

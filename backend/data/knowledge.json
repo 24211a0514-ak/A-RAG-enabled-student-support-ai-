@@ -1,0 +1,149 @@
+{
+  "announcements": [
+    {
+      "title": "skilll development fee",
+      "content": "clear fee",
+      "ann_category": "Fee",
+      "date": "2026-04-11"
+    },
+    {
+      "title": "minor project submission",
+      "content": "all of you submit your project before deadline.",
+      "ann_category": "Exam",
+      "date": "2026-04-29"
+    },
+    {
+      "title": "sem fee",
+      "content": "please clear fee",
+      "ann_category": "Fee",
+      "date": "2026-04-23"
+    }
+  ],
+  "events": [
+    {
+      "title": "annual day"
+    },
+    {
+      "title": "athenes"
+    },
+    {
+      "title": "hostel day"
+    },
+    {
+      "title": "Avirbhav",
+      "date": "2026-04-08",
+      "time": "12:01"
+    },
+    {
+      "title": "traditional day",
+      "date": "2026-04-26",
+      "time": "10:00"
+    },
+    {
+      "title": "signature day",
+      "date": "2026-04-09",
+      "time": "11:00"
+    }
+  ],
+  "hackathons": [
+    {
+      "title": "innnovat3",
+      "date": "2026-04-22",
+      "college": "bvrit",
+      "department": "ece"
+    },
+    {
+      "title": "hacfiniti",
+      "date": "2026-04-23",
+      "college": "bvrit",
+      "department": "aids"
+    }
+  ],
+  "clubs": [
+    {
+      "title": "CCB",
+      "desc": "Dance"
+    },
+    {
+      "title": "ccb",
+      "desc": "it is a dance club",
+      "coordinator": "mongna",
+      "department": "cse",
+      "mobile": "2345678998"
+    },
+    {
+      "title": "natyanandana",
+      "desc": "classical dance ",
+      "coordinator": "keerthi",
+      "department": "cse",
+      "mobile": "1234512345"
+    },
+    {
+      "title": "musical bvrit",
+      "desc": "muscic club",
+      "coordinator": "vaishu",
+      "department": "ece",
+      "mobile": "987654322"
+    }
+  ],
+  "general": [],
+  "knowledge": [
+    {
+      "sub_category": "Syllabus Related",
+      "title": "syllabus"
+    },
+    {
+      "sub_category": "Syllabus Related",
+      "title": "yuhd"
+    },
+    {
+      "sub_category": "Syllabus Related",
+      "title": "rtfr"
+    },
+    {
+      "sub_category": "Syllabus Related",
+      "title": "4rt"
+    },
+    {
+      "sub_category": "Syllabus Related",
+      "title": "mid syallbus"
+    },
+    {
+      "sub_category": "Syllabus Related",
+      "title": "dt"
+    }
+  ],
+  "reminders": [
+    {
+      "title": "skill development fee",
+      "date": "2026-04-15",
+      "status": "Upcoming"
+    },
+    {
+      "title": "mid fee",
+      "date": "2026-04-05",
+      "status": "Urgent"
+    },
+    {
+      "title": "internal exam",
+      "date": "2026-04-07",
+      "status": "Upcoming"
+    }
+  ],
+  "documents": [
+    {
+      "title": "2-2 Time Table.pdf",
+      "description": "-- 1 of 4 -- -- 2 of 4 -- -- 3 of 4 -- -- 4 of 4 --",
+      "uploadedAt": "2026-04-05T15:56:00.698Z",
+      "fileName": "2-2 Time Table.pdf",
+      "fileUrl": "http://127.0.0.1:8000/uploads/aafeb33ad9f629c3d88a3feb56f4f5be.pdf"
+    },
+    {
+      "title": "2-2 Time Table.pdf",
+      "description": "-- 1 of 4 -- -- 2 of 4 -- -- 3 of 4 -- -- 4 of 4 --",
+      "uploadedAt": "2026-04-05T16:17:36.001Z",
+      "fileName": "2-2 Time Table.pdf",
+      "fileUrl": "http://127.0.0.1:8000/uploads/182aa55f6ba63c6b25a3a5b245749557.pdf"
+    }
+  ]
+}

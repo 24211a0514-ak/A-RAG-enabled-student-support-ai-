@@ -1,0 +1,7 @@
+.view {
+    display: none;
+}
+
+.active-view {
+    display: block;
+}
